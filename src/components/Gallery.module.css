@@ -30,6 +30,10 @@
   top: 320px;
   height: 560px;
   overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y; /* geser horizontal untuk galeri, vertikal tetap menggulir halaman */
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%);
   mask-image: linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%);
 }

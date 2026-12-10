@@ -25,11 +25,12 @@ const EASE = 5
 /**
  * Kartu foto mengalir pelan seperti awan (ke kanan saat scroll turun, ke kiri saat scroll naik).
  * Kursor diarahkan ke foto: aliran berhenti, foto menegak, dan penjelasannya muncul.
- * Di layar sentuh, ketuk foto untuk membuka/menutup penjelasan.
+ * Barisan bisa digeser kiri-kanan dengan jari atau mouse. Di layar sentuh, ketuk foto untuk membuka/menutup penjelasan.
  */
 export default function Gallery({ photos }) {
   const ref = useRef(null)
   const track = useRef(null)
+  const viewport = useRef(null)
   const paused = useRef(false)
   const [open, setOpen] = useState(null) // foto yang penjelasannya dibuka lewat ketukan
   const mobile = useIsMobile()
@@ -41,29 +42,103 @@ export default function Gallery({ photos }) {
   }, [open])
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const scroller = ref.current.closest('[data-lenis-prevent]') || window
     const getTop = () => (scroller === window ? window.scrollY : scroller.scrollTop)
     const setW = photos.reduce((sum, _, i) => sum + Math.round(SHAPES[i % SHAPES.length].w * m) + GAP * m, 0)
+    const vp = viewport.current
     let x = -setW
     let last = getTop()
     let push = 0
-    let flow = 1 // 1 = mengalir, 0 = berhenti (saat kursor di atas foto)
+    let flow = 1 // 1 = mengalir, 0 = berhenti (saat kursor di atas foto atau sedang digeser)
+
+    // Geser dengan jari / mouse: foto mengikuti, lepas dengan sedikit luncuran
+    let dragging = false
+    let captured = false
+    let lastX = 0
+    let moved = 0
+    let vx = 0 // px desain/detik
+    let lastT = 0
+    let justDragged = false
+    const scale = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--scale')) || 1
+
+    const down = (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      dragging = true
+      captured = false
+      lastX = e.clientX
+      lastT = performance.now()
+      moved = 0
+      vx = 0
+    }
+    const move = (e) => {
+      if (!dragging) return
+      const dx = e.clientX - lastX
+      lastX = e.clientX
+      moved += Math.abs(dx)
+      if (moved < 6) return
+      if (!captured) {
+        captured = true
+        try {
+          vp.setPointerCapture(e.pointerId)
+        } catch (_) {}
+      }
+      const now = performance.now()
+      const dt = Math.max(1, now - lastT) / 1000
+      lastT = now
+      const d = dx / scale()
+      x += d
+      vx = vx * 0.6 + (d / dt) * 0.4
+    }
+    const up = () => {
+      if (!dragging) return
+      dragging = false
+      if (moved >= 6) {
+        justDragged = true // jangan anggap sebagai ketukan pada foto
+        setTimeout(() => (justDragged = false), 0)
+      } else {
+        vx = 0
+      }
+    }
+    const swallowClick = (e) => {
+      if (justDragged) {
+        e.stopPropagation()
+        e.preventDefault()
+      }
+    }
+    vp.addEventListener('pointerdown', down)
+    vp.addEventListener('pointermove', move)
+    vp.addEventListener('pointerup', up)
+    vp.addEventListener('pointercancel', up)
+    vp.addEventListener('click', swallowClick, true)
 
     const tick = (_, dtMs) => {
       const dt = Math.min(dtMs, 64) / 1000
       const top = getTop()
       const vel = dt ? (top - last) / dt : 0 // + = scroll turun
       last = top
-      const target = Math.max(-MAX_PUSH, Math.min(MAX_PUSH, vel * SCROLL_FACTOR))
+      const target = still ? 0 : Math.max(-MAX_PUSH, Math.min(MAX_PUSH, vel * SCROLL_FACTOR))
       push += (target - push) * Math.min(1, EASE * dt)
-      flow += ((paused.current ? 0 : 1) - flow) * Math.min(1, 6 * dt)
-      x += (DRIFT + push) * flow * dt
+      const hold = paused.current || dragging
+      flow += ((hold ? 0 : 1) - flow) * Math.min(1, 6 * dt)
+      if (!dragging) {
+        x += vx * dt // luncuran setelah dilepas, makin pelan
+        vx *= Math.exp(-4 * dt)
+        if (Math.abs(vx) < 1) vx = 0
+      }
+      x += (still ? 0 : DRIFT + push) * flow * dt
       x = ((((x + setW) % setW) + setW) % setW) - setW // tetap di rentang [-setW, 0)
       track.current.style.transform = `translate3d(${x}px,0,0)`
     }
     gsap.ticker.add(tick)
-    return () => gsap.ticker.remove(tick)
+    return () => {
+      gsap.ticker.remove(tick)
+      vp.removeEventListener('pointerdown', down)
+      vp.removeEventListener('pointermove', move)
+      vp.removeEventListener('pointerup', up)
+      vp.removeEventListener('pointercancel', up)
+      vp.removeEventListener('click', swallowClick, true)
+    }
   }, [photos, m])
 
   // Barisan diulang 3x supaya putarannya tak terputus
@@ -76,7 +151,7 @@ export default function Gallery({ photos }) {
           <SectionHeading num="03" label="Galeri" title="Potret Keseharian" />
         </div>
 
-        <div className={styles.viewport} data-reveal>
+        <div className={styles.viewport} ref={viewport} data-reveal>
           <div className={styles.track} ref={track} style={{ gap: GAP * m }}>
             {loop.map(({ src, title, caption, i, key }) => {
               const s = SHAPES[i % SHAPES.length]

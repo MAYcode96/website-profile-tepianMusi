@@ -6,7 +6,7 @@ import perigi_detail from './perigi_detail.jpg' // foto bagian Tentang Perigi
 import ampera from './ampera.png' // jembatan Ampera, hanya untuk hero
 import emblem from './emblem.svg'
 import siabang from './siabang.png' // foto kampung Siabang
-import siabang_detail from './siabang-detail.png' // foto bagian Tentang Siabang
+import siabang_detail from './siabang_detail.jpeg' // foto bagian Tentang Siabang
 
 // Foto galeri dibaca otomatis dari folder, diurutkan menurut nomor di nama file.
 const dariFolder = (modul) =>

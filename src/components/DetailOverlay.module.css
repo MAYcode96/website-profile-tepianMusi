@@ -135,36 +135,101 @@
   will-change: transform, opacity;
 }
 
+/* Tombol kanan: Kembali (+ burger di HP) */
+.right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.burger {
+  display: none;
+}
+
 @media (max-width: 899px) {
   .bar {
     height: 64px;
-    padding: 0 14px;
+    padding: 0 16px;
     gap: 10px;
   }
   .bar + * {
     margin-top: -64px;
   }
-  .brand span {
+  .brand {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .brand img {
+    width: 20px;
+    height: 36px;
+  }
+  /* Tombol Kembali jadi bulat berisi panah, setara dengan burger */
+  .back {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    font-size: 20px;
+    line-height: 1;
+  }
+  .backText {
     display: none;
   }
+  .burger {
+    position: relative;
+    display: block;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    pointer-events: auto;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    background: rgba(10, 56, 72, 0.4);
+  }
+  .burger span {
+    position: absolute;
+    left: 11px;
+    width: 16px;
+    height: 2px;
+    background: #fff;
+    transition: transform 0.3s, top 0.3s;
+  }
+  .burger span:first-child {
+    top: 15px;
+  }
+  .burger span:last-child {
+    top: 22px;
+  }
+  .burgerOn span:first-child {
+    top: 18px;
+    transform: rotate(45deg);
+  }
+  .burgerOn span:last-child {
+    top: 18px;
+    transform: rotate(-45deg);
+  }
+  /* Menu bagian jadi kotak turun dari tombol burger */
   .links {
-    flex: 1;
-    min-width: 0;
-    gap: 20px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .links::-webkit-scrollbar {
+    position: absolute;
+    top: 60px;
+    right: 16px;
     display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 22px 28px;
+    border-radius: 20px;
+    background: rgba(7, 46, 60, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 30px 60px -20px rgba(0, 24, 36, 0.6);
+  }
+  .menuOpen {
+    display: flex;
   }
   .link {
-    flex: none;
-    font-size: 14px;
-    white-space: nowrap;
-  }
-  .back {
-    padding: 8px 16px;
-    font-size: 14px;
+    font-size: 16px;
     white-space: nowrap;
   }
 }

@@ -40,9 +40,9 @@ export const villages = [
         },
       ],
       gallery: galeri(galeriPerigi, [
-        { title: 'Photo 1', caption: 'Ikan yang sedang dijemur.' },
-        { title: 'Photo 2', caption: 'jenis ikan yang lagi dproduksi.' },
-        { title: 'Photo 3', caption: 'Warga sedang membersihkan ikan.' },
+        { title: 'Photo 1', caption: '' },
+        { title: 'Photo 2', caption: '' },
+        { title: 'Photo 3', caption: '' },
         { title: 'Photo 4', caption: '' },
       ]),
     },

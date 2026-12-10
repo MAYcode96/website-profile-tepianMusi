@@ -23,6 +23,7 @@ export default function DetailOverlay({ village, onClose }) {
   const bg = useRef(null)
   const closing = useRef(false)
   const [active, setActive] = useState(0)
+  const [menu, setMenu] = useState(false)
 
   // Transisi masuk: awan menyapu layar, konten detail muncul di tengah-tengahnya
   useLayoutEffect(() => {
@@ -123,6 +124,7 @@ export default function DetailOverlay({ village, onClose }) {
   const goTo = (id) => {
     const sc = scroller.current
     const el = sc.querySelector(`#${id}`)
+    setMenu(false)
     if (!el) return
     const top = sc.scrollTop + el.getBoundingClientRect().top - sc.getBoundingClientRect().top
     sc.scrollTo({ top, behavior: 'smooth' })
@@ -138,10 +140,12 @@ export default function DetailOverlay({ village, onClose }) {
           <div className={styles.brand}>
             <img src={emblem} alt="" width="26" height="48" />
             <span>
-              TEPIAN MUSI
+              TEPIAN
+              <br />
+              MUSI
             </span>
           </div>
-          <nav className={styles.links} aria-label="Bagian detail">
+          <nav className={`${styles.links} ${menu ? styles.menuOpen : ''}`} aria-label="Bagian detail">
             {items.map((it, i) => (
               <button
                 key={it.id}
@@ -152,9 +156,21 @@ export default function DetailOverlay({ village, onClose }) {
               </button>
             ))}
           </nav>
-          <button className={styles.back} onClick={close}>
-            ← Kembali
-          </button>
+          <div className={styles.right}>
+            <button className={styles.back} onClick={close} aria-label="Kembali ke halaman utama">
+              <span className={styles.arrow}>←</span>
+              <span className={styles.backText}> Kembali</span>
+            </button>
+            <button
+              className={`${styles.burger} ${menu ? styles.burgerOn : ''}`}
+              onClick={() => setMenu((m) => !m)}
+              aria-label="Menu"
+              aria-expanded={menu}
+            >
+              <span />
+              <span />
+            </button>
+          </div>
         </header>
 
         <VideoPanel src={detail.video} poster={detail.poster} delay={1.1} />
