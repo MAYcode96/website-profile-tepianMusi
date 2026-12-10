@@ -30,7 +30,7 @@ export default function Navbar() {
     <header className={styles.wrap}>
       <nav className={styles.nav}>
         <button className={styles.brand} onClick={() => scrollToSection('beranda')} aria-label="Ke atas">
-          <img src={emblem} alt="" width="26" height="48" className={styles.emblem} />
+          <img src={emblem} alt="" width="48" height="48" className={styles.emblem} />
           <span>
             TEPIAN MUSI
           </span>
