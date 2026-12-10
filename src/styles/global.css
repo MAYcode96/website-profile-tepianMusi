@@ -1,0 +1,93 @@
+:root {
+  --teal: #2b7b91;
+  --teal-hero: #258495;
+  --accent: #a8e6f0;
+  --font-serif: 'Lora', serif;
+  --font-display: 'Playfair Display', serif;
+  --font-sans: 'Inter', sans-serif;
+  /* Desain dibuat 1440x1058; ketiga variabel ini di-set oleh useStageScale */
+  --scale: 1;
+  --stage-w: 1440;
+  --stage-h: 1058;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Latar halaman: gradasi teal dengan cahaya lembut di kanan atas, tetap saat scroll */
+html {
+  background:
+    radial-gradient(1300px 800px at 82% 0%, rgba(120, 208, 228, 0.3), transparent 62%),
+    linear-gradient(180deg, #2b7b91 0%, #22677c 100%);
+  background-attachment: fixed;
+  background-color: var(--teal);
+}
+
+html,
+body {
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Konten berada di atas lapisan awan global (z-index 0) */
+main {
+  position: relative;
+  z-index: 1;
+}
+
+img {
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Panggung 1440px yang di-skala mengikuti lebar layar */
+.stage {
+  position: relative;
+  width: 1440px;
+  overflow: hidden;
+  zoom: var(--scale);
+}
+
+/* Panggung 1440px berada di tengah kalau jendela lebih lebar dari desain */
+.section-clip {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* HP: panggung selebar layar (tanpa skala) */
+@media (max-width: 899px) {
+  .stage {
+    width: calc(var(--stage-w) * 1px);
+  }
+}

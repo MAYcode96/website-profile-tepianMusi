@@ -1,0 +1,19 @@
+/* Lapisan awan tetap di layar, di belakang semua section */
+.layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: calc(var(--stage-w) * 1px);
+  height: calc(var(--stage-h) * 1px);
+  zoom: var(--scale);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.layer img {
+  position: absolute;
+  left: 0;
+  object-fit: cover;
+  will-change: transform;
+}

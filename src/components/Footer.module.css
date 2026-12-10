@@ -1,0 +1,132 @@
+/* Footer selebar layar, gelap-teal supaya menutup halaman dengan tenang; aksen biru es seperti bagian lain */
+.footer {
+  position: relative;
+  zoom: var(--scale);
+  width: calc(var(--stage-w) * 1px);
+  padding: 96px 0 40px;
+  --accent: #a8e6f0;
+  background: linear-gradient(180deg, rgba(10, 56, 72, 0) 0%, rgba(10, 56, 72, 0.72) 28%, #0b3a4a 100%);
+  color: rgba(255, 255, 255, 0.82);
+  font-family: var(--font-sans);
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 96px;
+  left: 14%;
+  right: 14%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.7;
+}
+
+.inner {
+  width: 1240px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding-top: 56px;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 64px;
+}
+
+.brand {
+  display: flex;
+  gap: 20px;
+}
+
+.brand strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: 0.12em;
+  color: #fbf7ee;
+}
+
+.brand p {
+  margin: 18px 0 0;
+  max-width: 380px;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.col h4 {
+  margin: 0 0 22px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 14px;
+  font-weight: 300;
+  font-size: 16px;
+}
+
+.col button,
+.bottom button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  transition: color 0.3s;
+}
+
+.col button:hover,
+.bottom button:hover {
+  color: var(--accent);
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 72px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+@media (max-width: 899px) {
+  .footer {
+    padding: 56px 0 28px;
+  }
+  .footer::before {
+    top: 56px;
+  }
+  .inner {
+    width: 100%;
+    padding: 40px 24px 0;
+  }
+  .top {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .brand strong {
+    font-size: 22px;
+  }
+  .brand p {
+    font-size: 15px;
+  }
+  .bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 44px;
+  }
+}

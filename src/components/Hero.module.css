@@ -1,0 +1,129 @@
+/* Hero selebar & setinggi jendela (satuan desain): teks menempel di kiri, jembatan di kanan.
+   Background transparan: warna dasar + awan global ada di belakang. */
+.stage {
+  position: relative;
+  overflow: hidden;
+  zoom: var(--scale);
+  width: calc(var(--stage-w) * 1px);
+  height: calc(var(--stage-h) * 1px);
+  /* Bagian bawah memudar (diatur GSAP lewat --fade) supaya hero melebur ke halaman berikutnya */
+  --fade: 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade) * 18%), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade) * 18%), transparent 100%);
+}
+
+/* Sedikit lebih gelap dari section lain, mendekati #258495 di desain */
+.tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(19, 100, 122, 0.3),
+    rgba(31, 121, 130, 0.1) 58%,
+    rgba(16, 47, 53, 0.1)
+  );
+}
+
+/* Jembatan Ampera, mengikuti gambar referensi: dibalik (menara berjam di kanan) dan
+   ditarik memanjang ke atas sekitar 2,2x supaya menaranya tinggi dan langsing.
+   Bagian bawah dan kanan sengaja terpotong tepi hero.
+   Untuk proporsi asli (tidak ditarik): height 585px dan bottom 0.
+   Menempel di kanan-bawah hero, jadi tetap pas di layar selebar apa pun. */
+.bridge {
+  position: absolute;
+  right: -69px;
+  bottom: -229px;
+  width: 1304px;
+  height: 1270px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.bridgeIn {
+  width: 100%;
+  height: 100%;
+}
+
+.bridge img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: fill;
+  transform: scaleX(-1);
+}
+
+.intro {
+  position: absolute;
+  left: 118px;
+  top: 170px;
+  width: 690px;
+  z-index: 2;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  height: 18px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  letter-spacing: 5.3px;
+  color: #d4e8e7;
+  white-space: nowrap;
+}
+
+.label i {
+  display: block;
+  width: 78px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.title {
+  margin: 30px 0 24px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 114px;
+  line-height: 0.99;
+  color: #f4f5ef;
+}
+
+.desc {
+  margin: 0;
+  width: 535px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #f4f5ef;
+}
+
+@media (max-width: 899px) {
+  .bridge {
+    right: -90px;
+    bottom: -60px;
+    width: 700px;
+    height: 682px;
+  }
+  .intro {
+    left: 24px;
+    top: 110px;
+    width: calc(100% - 48px);
+  }
+  .label {
+    gap: 14px;
+    font-size: 11px;
+    letter-spacing: 3.2px;
+  }
+  .label i {
+    width: 40px;
+  }
+  .title {
+    margin: 20px 0 16px;
+    font-size: 54px;
+  }
+  .desc {
+    width: 100%;
+    max-width: 320px;
+    font-size: 16px;
+  }
+}

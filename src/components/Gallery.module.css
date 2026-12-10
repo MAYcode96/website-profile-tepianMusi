@@ -1,0 +1,173 @@
+.section {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+}
+
+.stage {
+  height: 900px;
+  --accent: #a8e6f0;
+}
+
+/* Selebar jendela (bukan hanya 1440px) supaya barisan foto tidak terpotong lurus di tengah layar lebar */
+.section .stage {
+  width: calc(var(--stage-w) * 1px);
+}
+
+/* Judul tetap sejajar dengan bagian lain (kolom 1440px di tengah) */
+.head {
+  position: absolute;
+  top: 130px;
+  left: calc((var(--stage-w) * 1px - 1440px) / 2 + 120px);
+}
+
+/* Barisan kartu selebar panggung, kiri-kanan memudar seperti awan yang masuk-keluar */
+.viewport {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 320px;
+  height: 560px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%);
+}
+
+.track {
+  display: flex;
+  align-items: flex-start;
+  width: max-content;
+  padding-top: 20px;
+  will-change: transform;
+}
+
+/* Kartu miring dengan ukuran berbeda-beda; saat disorot menegak dan sedikit naik */
+.card {
+  position: relative;
+  flex: none;
+  margin-bottom: 0;
+  margin-left: 0;
+  margin-right: 0;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.04)), rgba(10, 56, 72, 0.4);
+  box-shadow: 0 40px 60px -30px rgba(0, 28, 40, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transform: rotate(var(--r));
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease;
+  cursor: pointer;
+  outline: none;
+}
+
+.card:hover,
+.card:focus-visible,
+.open {
+  z-index: 2;
+  transform: rotate(0deg) translateY(-14px) scale(1.04);
+  box-shadow: 0 60px 80px -30px rgba(0, 28, 40, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Selaput teal tipis: menyatukan warna foto dengan latar; hilang saat kartu disorot supaya foto kembali cerah */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(170deg, rgba(60, 150, 175, 0.16), rgba(10, 64, 84, 0.42));
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.card:hover::before,
+.card:focus-visible::before,
+.open::before {
+  opacity: 0;
+}
+
+.card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.num {
+  position: absolute;
+  top: 20px;
+  left: 22px;
+  z-index: 2;
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 8px rgba(0, 28, 40, 0.5);
+}
+
+/* Penjelasan foto: muncul dari bawah saat kursor diarahkan */
+.cap {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
+  display: grid;
+  gap: 8px;
+  padding: 56px 24px 24px;
+  background: linear-gradient(to top, rgba(5, 38, 52, 0.92) 30%, rgba(5, 38, 52, 0));
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+}
+
+.cap strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.cap span {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.card:hover .cap,
+.card:focus-visible .cap,
+.open .cap {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 899px) {
+  .stage {
+    height: 620px;
+  }
+  .head {
+    top: 72px;
+    left: 24px;
+    right: 24px;
+  }
+  .viewport {
+    top: 230px;
+    height: 360px;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+  }
+  .card {
+    border-radius: 20px;
+  }
+  .cap {
+    padding: 40px 16px 16px;
+  }
+  .cap strong {
+    font-size: 18px;
+  }
+  .cap span {
+    font-size: 13px;
+  }
+}
