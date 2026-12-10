@@ -1,8 +1,5 @@
-<!-- PLACEHOLDER emblem menara. Ganti dengan emblem.svg dari Figma (lihat README) -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 30" width="20" height="30" fill="none" stroke="#fff" stroke-width="1.5">
-  <rect x="2" y="1" width="16" height="28" rx="1"/>
-  <line x1="10" y1="1" x2="10" y2="29"/>
-  <line x1="2" y1="8" x2="18" y2="8"/>
-  <line x1="2" y1="15" x2="18" y2="15"/>
-  <line x1="2" y1="22" x2="18" y2="22"/>
+<svg width="29" height="25" viewBox="0 0 29 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M1.30859 12.0234L10.4375 2.89453H17.5625L26.6914 12.0234H1.30859Z" stroke-width="1.22" stroke="white"/>
+<path d="M4.64844 12.0234V22.043M23.3516 12.0234V22.043M3.3125 18.0352H24.6875" stroke-width="1.22" stroke="white"/>
+<path d="M11.9961 20.0391H16.0039M10.8828 22.043H17.1172" stroke-width="1.22" stroke="white"/>
 </svg>
