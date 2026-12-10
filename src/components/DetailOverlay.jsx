@@ -140,9 +140,7 @@ export default function DetailOverlay({ village, onClose }) {
           <div className={styles.brand}>
             <img src={emblem} alt="" width="26" height="48" />
             <span>
-              TEPIAN
-              <br />
-              MUSI
+              TEPIAN MUSI
             </span>
           </div>
           <nav className={`${styles.links} ${menu ? styles.menuOpen : ''}`} aria-label="Bagian detail">

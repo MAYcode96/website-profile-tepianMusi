@@ -44,14 +44,13 @@ export default function Footer({ links, onTop }) {
             <h4>Kontak</h4>
             <ul>
               <li>Palembang, Sumatera Selatan</li>
-              <li>halo@kampungperigi.id</li>
-              <li>+62 000 0000 0000</li>
+              <li>dummy@kampungMusi.id</li>
             </ul>
           </div>
         </div>
 
         <div className={styles.bottom}>
-          <span>© {new Date().getFullYear()} Kampung Perigi. Palembang Heritage Journal.</span>
+          <span>© {new Date().getFullYear()} Tepian Musi</span>
           <button onClick={toTop}>Kembali ke atas ↑</button>
         </div>
       </div>
