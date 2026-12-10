@@ -226,66 +226,104 @@
 }
 
 @media (max-width: 899px) {
-  .photo,
-  .flip .photo {
-    left: calc(var(--stage-w) * -0.08px);
-    right: auto;
-    width: calc(var(--stage-w) * 1.16px);
+  /* Pada layar sentuh, kampung menjadi konten vertikal biasa, bukan panggung
+     yang dipin. Tinggi mengikuti isi agar teks tidak menimpa foto. */
+  .stage {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+    padding: 88px 20px 0;
   }
-  .photo img {
-    -webkit-mask-image: linear-gradient(to top, transparent 0, #000 14%);
-    mask-image: linear-gradient(to top, transparent 0, #000 14%);
+
+  .frame {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-height: 0;
   }
-  .flip .photo img {
-    -webkit-mask-image: linear-gradient(to top, transparent 0, #000 14%);
-    mask-image: linear-gradient(to top, transparent 0, #000 14%);
-  }
-  .card,
-  .flip .card {
-    top: 84px;
-    bottom: auto;
-    left: 20px;
-    right: 20px;
-    width: auto;
-    margin: 0;
-    padding: 4px 0 4px 18px;
-  }
-  .card::before {
-    inset: -40px -30px -40px -30px;
-  }
-  .eyebrow {
-    font-size: 11px;
-    gap: 12px;
-  }
-  .eyebrow i {
-    width: 28px;
-  }
-  .quote {
-    margin-top: 18px;
-    font-size: 28px;
-  }
-  .rule {
-    margin: 20px 0;
-  }
-  .desc {
-    font-size: 15px;
-    line-height: 1.65;
-  }
-  .cta {
-    margin-top: 26px;
-    padding: 14px 26px;
-    font-size: 16px;
-  }
-  .hint {
-    bottom: 28px;
-    font-size: 11px;
-    gap: 12px;
-  }
-  .hint i {
-    width: 32px;
-  }
+
   .glow {
     width: 100%;
+    height: 65%;
     right: 0;
+    top: 0;
+  }
+
+  .card,
+  .flip .card {
+    position: relative;
+    inset: auto;
+    order: 1;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 4px 0 4px 16px;
+  }
+
+  .card::before {
+    inset: -24px -20px -24px -24px;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    gap: 10px;
+    letter-spacing: 0.24em;
+  }
+
+  .eyebrow i {
+    width: 26px;
+  }
+
+  .quote {
+    margin-top: 16px;
+    font-size: clamp(27px, 7vw, 34px);
+    line-height: 1.16;
+  }
+
+  .rule {
+    margin: 17px 0;
+  }
+
+  .desc {
+    max-width: none;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .cta {
+    gap: 14px;
+    margin-top: 22px;
+    padding: 13px 21px;
+    font-size: 15px;
+  }
+
+  .cta svg {
+    width: 30px;
+  }
+
+  .photo,
+  .flip .photo {
+    position: relative;
+    inset: auto;
+    order: 2;
+    width: calc(100% + 40px);
+    margin: 0 -20px;
+    bottom: auto;
+    transform: none;
+  }
+
+  .photo img,
+  .flip .photo img {
+    width: 100%;
+    height: auto;
+    -webkit-mask-image: linear-gradient(to top, transparent 0, #000 12%);
+    mask-image: linear-gradient(to top, transparent 0, #000 12%);
+  }
+
+  .hint {
+    display: none;
   }
 }

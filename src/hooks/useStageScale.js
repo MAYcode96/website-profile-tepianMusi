@@ -23,11 +23,12 @@ export default function useStageScale() {
     let lastW = 0
     const apply = () => {
       const vw = window.innerWidth
-      const vh = window.innerHeight
+      const vh = window.visualViewport?.height || window.innerHeight
       const mobile = vw <= MOBILE_MAX
-      // Di HP, bilah alamat browser yang muncul/hilang mengubah tinggi saja: abaikan supaya tidak berkedip
-      if (mobile && vw === lastW) return
+      // Perbarui juga saat tinggi viewport berubah (mis. orientasi atau toolbar browser).
+      if (mobile && vw === lastW && Math.abs(vh - (window.__stageLastH || 0)) < 80) return
       lastW = vw
+      window.__stageLastH = vh
       const root = document.documentElement.style
       if (mobile) {
         root.setProperty('--scale', '1')
@@ -43,6 +44,10 @@ export default function useStageScale() {
     }
     apply()
     window.addEventListener('resize', apply)
-    return () => window.removeEventListener('resize', apply)
+    window.visualViewport?.addEventListener('resize', apply)
+    return () => {
+      window.removeEventListener('resize', apply)
+      window.visualViewport?.removeEventListener('resize', apply)
+    }
   }, [])
 }

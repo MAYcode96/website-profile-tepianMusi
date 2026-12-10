@@ -32,9 +32,12 @@ export default function VillageSection({ village, index, flip, onExplore }) {
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      // Tanpa animasi: langsung tampilan akhir (foto + kartu)
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // Di HP, gunakan alur dokumen normal. Pinning satu layar penuh membuat
+      // teks panjang dan foto saling berebut ruang serta memperpanjang scroll.
+      if (mobile || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         gsap.set('[data-hint]', { display: 'none' })
+        gsap.set('[data-photo]', { clearProps: 'all' })
+        gsap.set('[data-card], [data-reveal]', { clearProps: 'all', autoAlpha: 1, y: 0 })
         return
       }
 

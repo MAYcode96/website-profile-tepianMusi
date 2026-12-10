@@ -29,6 +29,9 @@ html {
 html,
 body {
   margin: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
   color: #fff;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -88,6 +91,7 @@ button {
 /* HP: panggung selebar layar (tanpa skala) */
 @media (max-width: 899px) {
   .stage {
-    width: calc(var(--stage-w) * 1px);
+    width: 100%;
+    zoom: 1;
   }
 }

@@ -8,7 +8,13 @@ let lenis = null
 
 export function initLenis() {
   if (lenis) return lenis
-  lenis = new Lenis({ lerp: 0.1, smoothWheel: true })
+  lenis = new Lenis({
+    lerp: 0.1,
+    smoothWheel: true,
+    // Biarkan gestur sentuh native agar scroll HP tidak terasa tertahan.
+    syncTouch: false,
+    smoothTouch: false,
+  })
   lenis.on('scroll', ScrollTrigger.update)
   gsap.ticker.add((time) => lenis.raf(time * 1000))
   gsap.ticker.lagSmoothing(0)
